@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4560abb8f14fc74ea37dfac9672e80c, type: 3}
   m_Name: Heroe
   m_EditorClassIdentifier: Assembly-CSharp::DatosPersonaje
-  nombre: Heroe
-  descripcion: "Domina los sables de energ\xEDa."
+  nombre: Vale
+  descripcion: Domina los sables de luz y fue entrenado por el mestro Jedi Almaguer.
   foto: {fileID: 0}
   prefab: {fileID: 2735690481724734568, guid: 1f140dba5bae95043aecb2060fc3f5c7, type: 3}
   alturaModelo: 1.885

@@ -59,57 +59,75 @@ namespace Juego.Editor
 
         private static readonly Dictionary<string, Dictionary<string, Tono>> Colores =
             new Dictionary<string, Dictionary<string, Tono>>
+        {
+            ["Persona"] = new Dictionary<string, Tono>
             {
-                ["Persona"] = new Dictionary<string, Tono>
-                {
-                    ["MAT_Piel"] = new Tono(0.67f, 0.50f, 0.38f),
-                    ["MAT_Playera"] = new Tono(0.42f, 0.44f, 0.48f),
-                    ["MAT_Pantalon"] = new Tono(0.30f, 0.42f, 0.63f),
-                    ["MAT_Tenis"] = new Tono(0.94f, 0.94f, 0.94f),
-                    ["MAT_Suela"] = new Tono(0.76f, 0.76f, 0.76f),
-                    ["MAT_Cabello"] = new Tono(0.08f, 0.08f, 0.09f),
-                    ["MAT_Ojos"] = new Tono(0.10f, 0.08f, 0.07f),
-                    ["MAT_Labios"] = new Tono(0.64f, 0.45f, 0.38f),
-                },
-                ["Persona2"] = new Dictionary<string, Tono>
-                {
-                    ["MAT_Piel"] = new Tono(0.80f, 0.61f, 0.50f),
-                    ["MAT_Playera"] = new Tono(0.33f, 0.36f, 0.46f),
-                    ["MAT_Pantalon"] = new Tono(0.10f, 0.10f, 0.11f),
-                    ["MAT_Cordon"] = new Tono(0.30f, 0.30f, 0.32f),
-                    ["MAT_Crocs"] = new Tono(0.13f, 0.13f, 0.14f),
-                    ["MAT_Suela"] = new Tono(0.47f, 0.43f, 0.39f),
-                    ["MAT_Cabello"] = new Tono(0.05f, 0.045f, 0.045f),
-                    ["MAT_Lentes"] = new Tono(0.03f, 0.03f, 0.035f),
-                    ["MAT_Ojos"] = new Tono(0.14f, 0.09f, 0.06f),
-                    ["MAT_Blanco"] = new Tono(0.93f, 0.91f, 0.88f),
-                    ["MAT_Labios"] = new Tono(0.72f, 0.49f, 0.43f),
-                    ["MAT_Amarillo"] = new Tono(0.90f, 0.83f, 0.18f),
-                    ["MAT_Turquesa"] = new Tono(0.22f, 0.72f, 0.68f),
-                    ["MAT_Rosa"] = new Tono(0.88f, 0.42f, 0.62f),
-                },
-                ["Heroe"] = new Dictionary<string, Tono>
-                {
-                    ["Skin"] = new Tono("#D9A07A"),
-                    ["Stubble"] = new Tono("#BF8F72"),
-                    ["Hair"] = new Tono("#1B1613"),
-                    ["Shirt"] = new Tono("#FFFFFF"),        // usa la textura de rayas del FBX
-                    ["ShirtTrim"] = new Tono("#1E2A4A"),
-                    ["Pants"] = new Tono("#1D2643"),
-                    ["Shoes"] = new Tono("#2A2C31"),
-                    ["Sole"] = new Tono("#A39E98"),
-                    ["Watch"] = new Tono("#17181A"),
-                    ["WatchFace"] = new Tono("#3A3F47"),
-                    ["Glasses"] = new Tono("#101010"),
-                    ["EyeWhite"] = new Tono("#F4F0EA"),
-                    ["Iris"] = new Tono("#3B2416"),
-                    ["Mouth"] = new Tono("#8C4A3E"),
-                    ["Brow"] = new Tono("#1B1613"),
-                    ["HiltMetal"] = new Tono("#A3A7AD"),
-                    ["HiltDark"] = new Tono("#202224"),
-                    ["Blade"] = new Tono("#8CFF96", 1f),   // sable verde brillante
-                },
-            };
+                ["MAT_Piel"] = new Tono(0.67f, 0.50f, 0.38f),
+                ["MAT_Playera"] = new Tono(0.42f, 0.44f, 0.48f),
+                ["MAT_Pantalon"] = new Tono(0.30f, 0.42f, 0.63f),
+                ["MAT_Tenis"] = new Tono(0.94f, 0.94f, 0.94f),
+                ["MAT_Suela"] = new Tono(0.76f, 0.76f, 0.76f),
+                ["MAT_Cabello"] = new Tono(0.08f, 0.08f, 0.09f),
+                ["MAT_Ojos"] = new Tono(0.10f, 0.08f, 0.07f),
+                ["MAT_Labios"] = new Tono(0.64f, 0.45f, 0.38f),
+            },
+            ["Persona2"] = new Dictionary<string, Tono>
+            {
+                ["MAT_Piel"] = new Tono(0.80f, 0.61f, 0.50f),
+                ["MAT_Playera"] = new Tono(0.33f, 0.36f, 0.46f),
+                ["MAT_Pantalon"] = new Tono(0.10f, 0.10f, 0.11f),
+                ["MAT_Cordon"] = new Tono(0.30f, 0.30f, 0.32f),
+                ["MAT_Crocs"] = new Tono(0.13f, 0.13f, 0.14f),
+                ["MAT_Suela"] = new Tono(0.47f, 0.43f, 0.39f),
+                ["MAT_Cabello"] = new Tono(0.05f, 0.045f, 0.045f),
+                ["MAT_Lentes"] = new Tono(0.03f, 0.03f, 0.035f),
+                ["MAT_Ojos"] = new Tono(0.14f, 0.09f, 0.06f),
+                ["MAT_Blanco"] = new Tono(0.93f, 0.91f, 0.88f),
+                ["MAT_Labios"] = new Tono(0.72f, 0.49f, 0.43f),
+                ["MAT_Amarillo"] = new Tono(0.90f, 0.83f, 0.18f),
+                ["MAT_Turquesa"] = new Tono(0.22f, 0.72f, 0.68f),
+                ["MAT_Rosa"] = new Tono(0.88f, 0.42f, 0.62f),
+            },
+            ["Persona3"] = new Dictionary<string, Tono>
+            {
+                ["MAT_Piel"] = new Tono(0.70f, 0.50f, 0.38f),
+                ["MAT_Cabello"] = new Tono(0.045f, 0.040f, 0.040f),
+                ["MAT_Ojos"] = new Tono(0.16f, 0.10f, 0.06f),
+                ["MAT_Blanco"] = new Tono(0.93f, 0.91f, 0.88f),
+                ["MAT_Labios"] = new Tono(0.60f, 0.39f, 0.33f),
+                ["MAT_Playera"] = new Tono(0.90f, 0.89f, 0.86f),
+                ["MAT_Botones"] = new Tono(0.74f, 0.73f, 0.70f),
+                ["MAT_Escudo"] = new Tono(0.12f, 0.12f, 0.13f),
+                ["MAT_Pantalon"] = new Tono(0.19f, 0.31f, 0.55f),
+                ["MAT_PantalonOscuro"] = new Tono(0.13f, 0.22f, 0.41f),
+                ["MAT_Tenis"] = new Tono(0.07f, 0.07f, 0.08f),
+                ["MAT_Suela"] = new Tono(0.92f, 0.92f, 0.91f),
+                ["MAT_Mochila"] = new Tono(0.40f, 0.26f, 0.30f),
+                ["MAT_MochilaGris"] = new Tono(0.45f, 0.44f, 0.47f),
+                ["MAT_MochilaMorado"] = new Tono(0.37f, 0.33f, 0.57f),
+            },
+            ["Heroe"] = new Dictionary<string, Tono>
+            {
+                ["Skin"] = new Tono("#D9A07A"),
+                ["Stubble"] = new Tono("#BF8F72"),
+                ["Hair"] = new Tono("#1B1613"),
+                ["Shirt"] = new Tono("#FFFFFF"),        // usa la textura de rayas del FBX
+                ["ShirtTrim"] = new Tono("#1E2A4A"),
+                ["Pants"] = new Tono("#1D2643"),
+                ["Shoes"] = new Tono("#2A2C31"),
+                ["Sole"] = new Tono("#A39E98"),
+                ["Watch"] = new Tono("#17181A"),
+                ["WatchFace"] = new Tono("#3A3F47"),
+                ["Glasses"] = new Tono("#101010"),
+                ["EyeWhite"] = new Tono("#F4F0EA"),
+                ["Iris"] = new Tono("#3B2416"),
+                ["Mouth"] = new Tono("#8C4A3E"),
+                ["Brow"] = new Tono("#1B1613"),
+                ["HiltMetal"] = new Tono("#A3A7AD"),
+                ["HiltDark"] = new Tono("#202224"),
+                ["Blade"] = new Tono("#8CFF96", 1f),   // sable verde brillante
+            },
+        };
 
         private class Personaje
         {

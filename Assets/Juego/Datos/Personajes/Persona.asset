@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4560abb8f14fc74ea37dfac9672e80c, type: 3}
   m_Name: Persona
   m_EditorClassIdentifier: Assembly-CSharp::DatosPersonaje
-  nombre: Persona
+  nombre: MinGOD
   descripcion: "Estudiante de la UNPA. R\xE1pido y \xE1gil."
   foto: {fileID: 0}
   prefab: {fileID: 2857622518805975283, guid: a4abb1e5ad5de9048820b624c044f33b, type: 3}

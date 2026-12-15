@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4560abb8f14fc74ea37dfac9672e80c, type: 3}
   m_Name: Persona2
   m_EditorClassIdentifier: Assembly-CSharp::DatosPersonaje
-  nombre: Persona2
+  nombre: AlErizo
   descripcion: 'Corredor incansable: KEEP RUNNING.'
   foto: {fileID: 0}
   prefab: {fileID: 5187606047137205860, guid: abd66a71dfda5f24eb910d552f9276e6, type: 3}

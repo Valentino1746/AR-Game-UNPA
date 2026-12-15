@@ -16,6 +16,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 98b4453e46aa3fa4198fa2727a5d10e9, type: 2}
   - {fileID: 11400000, guid: a13da53a22c1eb44ba9039b1ba64605a, type: 2}
   - {fileID: 11400000, guid: b1a99362d719f6a4fb606134b3193f27, type: 2}
+  - {fileID: 11400000, guid: db9575eafd412584abb6be6d91d5fb0c, type: 2}
   alturaEnPiso: 0.5
   alturaMinima: 0.1
   alturaMaxima: 2
