@@ -107,6 +107,7 @@ public class SeguidorTarjetas : MonoBehaviour
             float frente = catalogo != null ? catalogo.frenteModelo : 180f;
             go.transform.localPosition = Vector3.zero;
             go.transform.localRotation = Quaternion.Euler(0f, 180f - frente, 0f);
+            FabricaPersonajes.Orientar(go, img.transform.TransformDirection(Vector3.back));
             creados[img.trackableId] = go;
             datosDe[img.trackableId] = datos;
         }

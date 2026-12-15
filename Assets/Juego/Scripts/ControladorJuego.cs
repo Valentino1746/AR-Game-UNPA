@@ -4,8 +4,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.XR.ARFoundation;
 
-// Fase 2 de UNPA Arena: menú, elección de personaje y galería en AR con botones de animación.
-//   Inicio  ->  "Colocar en el piso" (sin marcadores)  ->  Elegir personaje  ->  AR
+// UNPA Arena: menú principal, elección de personaje y galería en AR con botones de animación.
+//   Inicio  ->  "Duelo vs IA" (fase 3)                 ->  ControladorDuelo
+//           ->  "Colocar en el piso" (sin marcadores)  ->  Elegir personaje  ->  AR
 //           ->  "Usar tarjetas" (con marcadores)       ->  AR
 // La interfaz se arma sola con los personajes del catálogo (Juego/Datos/Catalogo).
 public class ControladorJuego : MonoBehaviour
@@ -31,6 +32,7 @@ public class ControladorJuego : MonoBehaviour
     private RectTransform listaAnimaciones, filaVisibles;
     private Rect zonaSegura;
     private RectTransform raizSegura;
+    private ControladorDuelo duelo;
     private DatosPersonaje animacionesDe;
     private bool animacionesDeTodos;
 
@@ -104,8 +106,11 @@ public class ControladorJuego : MonoBehaviour
         UIRapida.Columna(pantallaInicio, 36, 80).childAlignment = TextAnchor.MiddleCenter;
 
         UIRapida.Alto(UIRapida.Texto("Titulo", pantallaInicio, "UNPA Arena AR", 96, UIRapida.TextoClaro, TextAnchor.MiddleCenter, FontStyle.Bold), 150);
-        UIRapida.Alto(UIRapida.Texto("Subtitulo", pantallaInicio, "Galería de personajes", 44, UIRapida.TextoTenue), 80);
-        UIRapida.Alto(UIRapida.Crear("Espacio", pantallaInicio).gameObject.AddComponent<LayoutElement>(), 80);
+        UIRapida.Alto(UIRapida.Texto("Subtitulo", pantallaInicio, "Duelos y galería de personajes", 44, UIRapida.TextoTenue), 80);
+        UIRapida.Alto(UIRapida.Crear("Espacio", pantallaInicio).gameObject.AddComponent<LayoutElement>(), 50);
+
+        UIRapida.Boton("Duelo vs IA", pantallaInicio, new Color(0.80f, 0.30f, 0.15f), AbrirDuelo, 150, -1, 50);
+        UIRapida.Alto(UIRapida.Texto("Nota duelo", pantallaInicio, "Dos luchadores sobre la mesa: gana 2 rondas.", 34, UIRapida.TextoTenue), 70);
 
         UIRapida.Boton("Colocar en el piso", pantallaInicio, UIRapida.Azul, () => Empezar(Modo.Piso), 150, -1, 50);
         UIRapida.Alto(UIRapida.Texto("Nota piso", pantallaInicio, "Sin marcadores: apunta a una mesa o al piso.", 34, UIRapida.TextoTenue), 70);
@@ -266,6 +271,21 @@ public class ControladorJuego : MonoBehaviour
         {
             Mostrar(pantallaInicio);
         }
+    }
+
+    private void AbrirDuelo()
+    {
+        if (duelo == null)
+        {
+            if (!TryGetComponent(out duelo))
+                duelo = gameObject.AddComponent<ControladorDuelo>();
+            duelo.catalogo = catalogo;
+            duelo.piso = piso;
+        }
+        piso.Desactivar();
+        tarjetas.Desactivar();
+        Mostrar(null);
+        duelo.Abrir(() => Mostrar(pantallaInicio));
     }
 
     private void VolverAlInicio()

@@ -21,6 +21,19 @@ public class ColocadorPiso : MonoBehaviour
     [Tooltip("Lo activa ControladorJuego cuando no hay AR (solo en el editor)")]
     public bool simular;
 
+    [Tooltip("Si se asigna, al tocar el piso se crea esto en lugar de un personaje (lo usa el duelo)")]
+    public System.Func<Transform, GameObject> crearContenido;
+    public System.Action<GameObject> alColocar;
+
+    [Tooltip("Sombra redonda debajo del centro (se apaga en el duelo, que pone una por luchador)")]
+    public bool sombraCentral = true;
+
+    [Tooltip("Durante la pelea: no se mueve con toques ni arrastrando, solo tamaño y giro")]
+    public bool soloTamanoYGiro;
+
+    public Material MaterialSombra => materialSombra;
+    public Material MaterialIndicador => materialIndicador;
+
     public bool Activo { get; private set; }
     public bool VePiso { get; private set; }
     public GameObject Personaje { get; private set; }
@@ -34,6 +47,7 @@ public class ColocadorPiso : MonoBehaviour
     private Transform sombra;
     private Transform indicador;
     private float altura;
+    private float orientarEn = -1f;   // momento para volver a orientar al personaje ya animado
 
     private void Awake()
     {
@@ -132,15 +146,21 @@ public class ColocadorPiso : MonoBehaviour
             indicador.rotation = FabricaPersonajes.MirarHacia(camara.transform.position - enCentro, 0f) * Quaternion.Euler(90f, 0f, 0f);
         }
 
-        if (gestos.HuboToque && BuscarPiso(gestos.PosicionToque, out Vector3 tocado))
+        if (gestos.HuboToque && !(soloTamanoYGiro && Personaje != null) && BuscarPiso(gestos.PosicionToque, out Vector3 tocado))
             Colocar(tocado);
 
         if (Personaje == null)
             return;
 
+        if (orientarEn > 0f && Time.time >= orientarEn)
+        {
+            orientarEn = -1f;
+            FabricaPersonajes.Orientar(Personaje, camara.transform.position - escenario.position);
+        }
+
         // Mientras lo arrastras se vuelven a ver los planos, para saber dónde se puede poner
         Shader.SetGlobalFloat(IdVisibilidad, gestos.Arrastrando ? 0.6f : 0f);
-        if (gestos.Arrastrando && BuscarPiso(gestos.PosicionArrastre, out Vector3 arrastre))
+        if (gestos.Arrastrando && !soloTamanoYGiro && BuscarPiso(gestos.PosicionArrastre, out Vector3 arrastre))
             escenario.position = arrastre;
 
         if (!Mathf.Approximately(gestos.FactorTamano, 1f))
@@ -161,11 +181,17 @@ public class ColocadorPiso : MonoBehaviour
         escenario.gameObject.SetActive(true);
         if (Personaje == null && Datos != null)
         {
-            Personaje = FabricaPersonajes.Crear(Datos, escenario, altura);
+            Personaje = crearContenido != null ? crearContenido(escenario) : FabricaPersonajes.Crear(Datos, escenario, altura);
             // De frente al teléfono
             float frente = catalogo != null ? catalogo.frenteModelo : 180f;
             Personaje.transform.rotation = FabricaPersonajes.MirarHacia(camara.transform.position - punto, frente);
+            if (crearContenido == null)
+            {
+                FabricaPersonajes.Orientar(Personaje, camara.transform.position - punto);
+                orientarEn = Time.time + 0.2f;
+            }
             AjustarTamano();
+            alColocar?.Invoke(Personaje);
         }
         MostrarPlanos(false);
     }
@@ -175,6 +201,7 @@ public class ColocadorPiso : MonoBehaviour
         if (Personaje != null && Datos != null)
             FabricaPersonajes.CambiarAltura(Personaje, Datos, altura);
         sombra.localScale = Vector3.one * (altura * 0.55f);
+        sombra.gameObject.SetActive(sombraCentral);
     }
 
     // Punto del piso que está detrás de esa posición de la pantalla
