@@ -60,11 +60,11 @@ namespace Juego.Editor
 
         private static readonly Dictionary<string, (string descripcion, Color color)> Fichas =
             new Dictionary<string, (string, Color)>
-        {
-            ["Persona"] = ("Estudiante de la UNPA. Rápido y ágil.", new Color(0.20f, 0.42f, 0.85f)),
-            ["Persona2"] = ("Corredor incansable: KEEP RUNNING.", new Color(0.13f, 0.58f, 0.54f)),
-            ["Heroe"] = ("Domina los sables de energía.", new Color(0.82f, 0.36f, 0.18f)),
-        };
+            {
+                ["Persona"] = ("Estudiante de la UNPA. Rápido y ágil.", new Color(0.20f, 0.42f, 0.85f)),
+                ["Persona2"] = ("Corredor incansable: KEEP RUNNING.", new Color(0.13f, 0.58f, 0.54f)),
+                ["Heroe"] = ("Domina los sables de energía.", new Color(0.82f, 0.36f, 0.18f)),
+            };
 
         [MenuItem("Tools/UNPA Arena/3 - Crear galería AR (fase 2)")]
         private static void Construir()
@@ -399,7 +399,9 @@ namespace Juego.Editor
             // Botones de la interfaz
             var es = new GameObject("EventSystem", typeof(EventSystem));
 #if ENABLE_INPUT_SYSTEM
-            es.AddComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>().AssignDefaultActions();
+            // Sin AssignDefaultActions aquí: crea acciones temporales que no se guardan en la escena.
+            // ControladorJuego las asigna al dar Play si hacen falta.
+            es.AddComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>();
 #else
             es.AddComponent<StandaloneInputModule>();
 #endif

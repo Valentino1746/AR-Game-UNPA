@@ -50,10 +50,31 @@ public class ControladorJuego : MonoBehaviour
             tarjetas.AlAparecer = AlCambiarTarjetas;
         }
 
+        PrepararEventSystem();
         UIRapida.Fuente = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         UIRapida.Redondeado = spriteRedondeado;
         ConstruirInterfaz();
         Mostrar(pantallaInicio);
+    }
+
+    // Sin EventSystem con acciones de entrada, los botones no reciben clics ni toques
+    private static void PrepararEventSystem()
+    {
+        UnityEngine.EventSystems.EventSystem es = FindFirstObjectByType<UnityEngine.EventSystems.EventSystem>();
+        if (es == null)
+            es = new GameObject("EventSystem", typeof(UnityEngine.EventSystems.EventSystem)).GetComponent<UnityEngine.EventSystems.EventSystem>();
+#if ENABLE_INPUT_SYSTEM
+        if (!es.TryGetComponent(out UnityEngine.InputSystem.UI.InputSystemUIInputModule modulo))
+            modulo = es.gameObject.AddComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>();
+        if (modulo.actionsAsset == null || modulo.point == null || modulo.point.action == null || modulo.leftClick == null || modulo.leftClick.action == null)
+        {
+            modulo.AssignDefaultActions();
+            Debug.Log("UNPA Arena: asigné las acciones de entrada por defecto al EventSystem.");
+        }
+#else
+        if (!es.TryGetComponent(out UnityEngine.EventSystems.StandaloneInputModule _))
+            es.gameObject.AddComponent<UnityEngine.EventSystems.StandaloneInputModule>();
+#endif
     }
 
     // ================================================================ pantallas

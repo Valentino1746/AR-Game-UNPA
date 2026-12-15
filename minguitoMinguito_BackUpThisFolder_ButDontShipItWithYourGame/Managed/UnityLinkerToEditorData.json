@@ -19,8 +19,7 @@
           {
             "name": "NavMeshSettings",
             "scenes": [
-              "Assets/Scenes/AR_Scene.unity",
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 1,
             "icon": null
@@ -37,7 +36,7 @@
           {
             "name": "AnimationClip",
             "scenes": [
-              "Assets/Scenes/AR_Scene.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -45,7 +44,7 @@
           {
             "name": "Animator",
             "scenes": [
-              "Assets/Scenes/AR_Scene.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -53,7 +52,7 @@
           {
             "name": "AnimatorController",
             "scenes": [
-              "Assets/Scenes/AR_Scene.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 1,
             "icon": null
@@ -61,6 +60,14 @@
           {
             "name": "AnimatorOverrideController",
             "scenes": [],
+            "dependencyType": 0,
+            "icon": null
+          },
+          {
+            "name": "Avatar",
+            "scenes": [
+              "Assets/Juego/Escenas/Galeria_AR.unity"
+            ],
             "dependencyType": 0,
             "icon": null
           },
@@ -99,26 +106,8 @@
         "name": "Audio",
         "dependencies": [
           {
-            "name": "AudioBehaviour",
-            "scenes": [
-              "Assets/Scenes/AR_Scene.unity",
-              "Assets/Scenes/VUforia.unity"
-            ],
-            "dependencyType": 0,
-            "icon": null
-          },
-          {
             "name": "AudioClip",
             "scenes": [],
-            "dependencyType": 0,
-            "icon": null
-          },
-          {
-            "name": "AudioListener",
-            "scenes": [
-              "Assets/Scenes/AR_Scene.unity",
-              "Assets/Scenes/VUforia.unity"
-            ],
             "dependencyType": 0,
             "icon": null
           },
@@ -200,8 +189,7 @@
           {
             "name": "Camera",
             "scenes": [
-              "Assets/Scenes/AR_Scene.unity",
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -221,8 +209,7 @@
           {
             "name": "Cubemap",
             "scenes": [
-              "Assets/Scenes/AR_Scene.unity",
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -242,8 +229,7 @@
           {
             "name": "EditorExtension",
             "scenes": [
-              "Assets/Scenes/AR_Scene.unity",
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 1,
             "icon": null
@@ -257,8 +243,7 @@
           {
             "name": "GameObject",
             "scenes": [
-              "Assets/Scenes/AR_Scene.unity",
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -290,18 +275,14 @@
           {
             "name": "LevelGameManager",
             "scenes": [
-              "Assets/Scenes/AR_Scene.unity",
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 1,
             "icon": null
           },
           {
             "name": "Light",
-            "scenes": [
-              "Assets/Scenes/AR_Scene.unity",
-              "Assets/Scenes/VUforia.unity"
-            ],
+            "scenes": [],
             "dependencyType": 0,
             "icon": null
           },
@@ -326,8 +307,7 @@
           {
             "name": "LightmapSettings",
             "scenes": [
-              "Assets/Scenes/AR_Scene.unity",
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -347,8 +327,7 @@
           {
             "name": "Material",
             "scenes": [
-              "Assets/Scenes/AR_Scene.unity",
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -356,8 +335,7 @@
           {
             "name": "Mesh",
             "scenes": [
-              "Assets/Scenes/AR_Scene.unity",
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -365,8 +343,7 @@
           {
             "name": "MeshFilter",
             "scenes": [
-              "Assets/Scenes/AR_Scene.unity",
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -374,8 +351,7 @@
           {
             "name": "MeshRenderer",
             "scenes": [
-              "Assets/Scenes/AR_Scene.unity",
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -383,8 +359,7 @@
           {
             "name": "MonoBehaviour",
             "scenes": [
-              "Assets/Scenes/AR_Scene.unity",
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -398,8 +373,7 @@
           {
             "name": "MonoScript",
             "scenes": [
-              "Assets/Scenes/AR_Scene.unity",
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 1,
             "icon": null
@@ -407,8 +381,7 @@
           {
             "name": "NamedObject",
             "scenes": [
-              "Assets/Scenes/AR_Scene.unity",
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 1,
             "icon": null
@@ -446,7 +419,7 @@
           {
             "name": "RectTransform",
             "scenes": [
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -460,8 +433,7 @@
           {
             "name": "RenderSettings",
             "scenes": [
-              "Assets/Scenes/AR_Scene.unity",
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -493,8 +465,7 @@
           {
             "name": "Shader",
             "scenes": [
-              "Assets/Scenes/AR_Scene.unity",
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -503,6 +474,14 @@
             "name": "ShaderNameRegistry",
             "scenes": [],
             "dependencyType": 1,
+            "icon": null
+          },
+          {
+            "name": "SkinnedMeshRenderer",
+            "scenes": [
+              "Assets/Juego/Escenas/Galeria_AR.unity"
+            ],
+            "dependencyType": 0,
             "icon": null
           },
           {
@@ -520,7 +499,7 @@
           {
             "name": "Sprite",
             "scenes": [
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -1141,7 +1120,7 @@
           {
             "name": "BoxCollider",
             "scenes": [
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -1161,7 +1140,7 @@
           {
             "name": "MeshCollider",
             "scenes": [
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -1175,14 +1154,6 @@
           {
             "name": "Rigidbody",
             "scenes": [],
-            "dependencyType": 0,
-            "icon": null
-          },
-          {
-            "name": "SphereCollider",
-            "scenes": [
-              "Assets/Scenes/AR_Scene.unity"
-            ],
             "dependencyType": 0,
             "icon": null
           },
@@ -1667,7 +1638,7 @@
           {
             "name": "Font",
             "scenes": [
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -1727,7 +1698,7 @@
           {
             "name": "Canvas",
             "scenes": [
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -1735,7 +1706,7 @@
           {
             "name": "CanvasGroup",
             "scenes": [
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -1743,7 +1714,7 @@
           {
             "name": "CanvasRenderer",
             "scenes": [
-              "Assets/Scenes/VUforia.unity"
+              "Assets/Juego/Escenas/Galeria_AR.unity"
             ],
             "dependencyType": 0,
             "icon": null
