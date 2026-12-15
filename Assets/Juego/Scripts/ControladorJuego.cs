@@ -6,6 +6,7 @@ using UnityEngine.XR.ARFoundation;
 
 // UNPA Arena: menú principal, elección de personaje y galería en AR con botones de animación.
 //   Inicio  ->  "Duelo vs IA" (fase 3)                 ->  ControladorDuelo
+//           ->  "Entrenamiento físico" (fase 4)        ->  ControladorEntrenamiento
 //           ->  "Colocar en el piso" (sin marcadores)  ->  Elegir personaje  ->  AR
 //           ->  "Usar tarjetas" (con marcadores)       ->  AR
 // La interfaz se arma sola con los personajes del catálogo (Juego/Datos/Catalogo).
@@ -33,6 +34,7 @@ public class ControladorJuego : MonoBehaviour
     private Rect zonaSegura;
     private RectTransform raizSegura;
     private ControladorDuelo duelo;
+    private ControladorEntrenamiento entrenamiento;
     private DatosPersonaje animacionesDe;
     private bool animacionesDeTodos;
 
@@ -103,19 +105,21 @@ public class ControladorJuego : MonoBehaviour
     {
         Image fondo = UIRapida.Panel("Inicio", raizSegura, UIRapida.Fondo);
         pantallaInicio = UIRapida.Estirar(fondo.rectTransform);
-        UIRapida.Columna(pantallaInicio, 36, 80).childAlignment = TextAnchor.MiddleCenter;
+        UIRapida.Columna(pantallaInicio, 26, 70).childAlignment = TextAnchor.MiddleCenter;
 
         UIRapida.Alto(UIRapida.Texto("Titulo", pantallaInicio, "UNPA Arena AR", 96, UIRapida.TextoClaro, TextAnchor.MiddleCenter, FontStyle.Bold), 150);
-        UIRapida.Alto(UIRapida.Texto("Subtitulo", pantallaInicio, "Duelos y galería de personajes", 44, UIRapida.TextoTenue), 80);
+        UIRapida.Alto(UIRapida.Texto("Subtitulo", pantallaInicio, "Duelos, entrenamiento y galería", 44, UIRapida.TextoTenue), 80);
         UIRapida.Alto(UIRapida.Crear("Espacio", pantallaInicio).gameObject.AddComponent<LayoutElement>(), 50);
 
         UIRapida.Boton("Duelo vs IA", pantallaInicio, new Color(0.80f, 0.30f, 0.15f), AbrirDuelo, 150, -1, 50);
-        UIRapida.Alto(UIRapida.Texto("Nota duelo", pantallaInicio, "Dos luchadores sobre la mesa: gana 2 rondas.", 34, UIRapida.TextoTenue), 70);
+        UIRapida.Alto(UIRapida.Texto("Nota duelo", pantallaInicio, "Dos luchadores sobre la mesa: gana 2 rondas.", 34, UIRapida.TextoTenue), 60);
+        UIRapida.Boton("Entrenamiento físico", pantallaInicio, new Color(0.15f, 0.55f, 0.35f), AbrirEntrenamiento, 150, -1, 50);
+        UIRapida.Alto(UIRapida.Texto("Nota entrenamiento", pantallaInicio, "Mueve el teléfono para pegarle al costal.", 34, UIRapida.TextoTenue), 60);
 
         UIRapida.Boton("Colocar en el piso", pantallaInicio, UIRapida.Azul, () => Empezar(Modo.Piso), 150, -1, 50);
-        UIRapida.Alto(UIRapida.Texto("Nota piso", pantallaInicio, "Sin marcadores: apunta a una mesa o al piso.", 34, UIRapida.TextoTenue), 70);
+        UIRapida.Alto(UIRapida.Texto("Nota piso", pantallaInicio, "Sin marcadores: apunta a una mesa o al piso.", 34, UIRapida.TextoTenue), 60);
         UIRapida.Boton("Usar tarjetas", pantallaInicio, UIRapida.Gris, () => Empezar(Modo.Tarjetas), 150, -1, 50);
-        UIRapida.Alto(UIRapida.Texto("Nota tarjetas", pantallaInicio, "Con las tarjetas impresas: cada una trae a su personaje.", 34, UIRapida.TextoTenue), 70);
+        UIRapida.Alto(UIRapida.Texto("Nota tarjetas", pantallaInicio, "Con las tarjetas impresas: cada una trae a su personaje.", 34, UIRapida.TextoTenue), 60);
     }
 
     private void ConstruirEleccion()
@@ -286,6 +290,21 @@ public class ControladorJuego : MonoBehaviour
         tarjetas.Desactivar();
         Mostrar(null);
         duelo.Abrir(() => Mostrar(pantallaInicio));
+    }
+
+    private void AbrirEntrenamiento()
+    {
+        if (entrenamiento == null)
+        {
+            if (!TryGetComponent(out entrenamiento))
+                entrenamiento = gameObject.AddComponent<ControladorEntrenamiento>();
+            entrenamiento.catalogo = catalogo;
+            entrenamiento.piso = piso;
+        }
+        piso.Desactivar();
+        tarjetas.Desactivar();
+        Mostrar(null);
+        entrenamiento.Abrir(() => Mostrar(pantallaInicio));
     }
 
     private void VolverAlInicio()

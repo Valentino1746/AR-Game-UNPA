@@ -106,6 +106,12 @@
         "name": "Audio",
         "dependencies": [
           {
+            "name": "AudioBehaviour",
+            "scenes": [],
+            "dependencyType": 1,
+            "icon": null
+          },
+          {
             "name": "AudioClip",
             "scenes": [],
             "dependencyType": 0,
@@ -121,6 +127,12 @@
             "name": "AudioResource",
             "scenes": [],
             "dependencyType": 1,
+            "icon": null
+          },
+          {
+            "name": "AudioSource",
+            "scenes": [],
+            "dependencyType": 0,
             "icon": null
           },
           {
