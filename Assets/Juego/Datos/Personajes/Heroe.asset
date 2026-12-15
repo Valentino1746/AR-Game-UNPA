@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4560abb8f14fc74ea37dfac9672e80c, type: 3}
+  m_Name: Heroe
+  m_EditorClassIdentifier: Assembly-CSharp::DatosPersonaje
+  nombre: Heroe
+  descripcion: "Domina los sables de energ\xEDa."
+  foto: {fileID: 0}
+  prefab: {fileID: 2735690481724734568, guid: 1f140dba5bae95043aecb2060fc3f5c7, type: 3}
+  alturaModelo: 1.885
+  nombreMarcador: Heroe
+  color: {r: 0.82, g: 0.36, b: 0.18, a: 1}
+  animaciones:
+  - etiqueta: Saludar
+    estado: Saludo
+  - etiqueta: Bailar
+    estado: Baile
+  - etiqueta: Golpe
+    estado: Golpe
+  - etiqueta: Golpe fuerte
+    estado: GolpeFuerte
+  - etiqueta: Patada
+    estado: Patada
+  - etiqueta: Bloquear
+    estado: Bloqueo
+  - etiqueta: Recibir golpe
+    estado: RecibirGolpe
+  - etiqueta: Caer
+    estado: Caer
+  - etiqueta: Levantarse
+    estado: Levantarse
+  - etiqueta: Victoria
+    estado: Victoria
+  - etiqueta: En guardia
+    estado: PeleaIdle
+  - etiqueta: Caminar
+    estado: Caminar
+  - etiqueta: Correr
+    estado: Correr
+  - etiqueta: Reposo
+    estado: Idle
+  - etiqueta: Ataque con sables
+    estado: Especial_Attack
+  - etiqueta: Salto
+    estado: Especial_Jump
+  - etiqueta: Derrotado
+    estado: Especial_Death
+  - etiqueta: Correr (sables)
+    estado: Especial_Run
+  - etiqueta: Caminar (sables)
+    estado: Especial_Walk
+  - etiqueta: Reposo (sables)
+    estado: Especial_Idle

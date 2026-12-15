@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4560abb8f14fc74ea37dfac9672e80c, type: 3}
+  m_Name: Persona
+  m_EditorClassIdentifier: Assembly-CSharp::DatosPersonaje
+  nombre: Persona
+  descripcion: "Estudiante de la UNPA. R\xE1pido y \xE1gil."
+  foto: {fileID: 0}
+  prefab: {fileID: 2857622518805975283, guid: a4abb1e5ad5de9048820b624c044f33b, type: 3}
+  alturaModelo: 1.88
+  nombreMarcador: Persona
+  color: {r: 0.2, g: 0.42, b: 0.85, a: 1}
+  animaciones:
+  - etiqueta: Saludar
+    estado: Saludo
+  - etiqueta: Bailar
+    estado: Baile
+  - etiqueta: Golpe
+    estado: Golpe
+  - etiqueta: Golpe fuerte
+    estado: GolpeFuerte
+  - etiqueta: Patada
+    estado: Patada
+  - etiqueta: Bloquear
+    estado: Bloqueo
+  - etiqueta: Recibir golpe
+    estado: RecibirGolpe
+  - etiqueta: Caer
+    estado: Caer
+  - etiqueta: Levantarse
+    estado: Levantarse
+  - etiqueta: Victoria
+    estado: Victoria
+  - etiqueta: En guardia
+    estado: PeleaIdle
+  - etiqueta: Caminar
+    estado: Caminar
+  - etiqueta: Correr
+    estado: Correr
+  - etiqueta: Reposo
+    estado: Idle

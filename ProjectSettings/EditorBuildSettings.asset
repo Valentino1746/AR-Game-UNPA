@@ -6,9 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Juego/Escenas/Galeria_AR.unity
+    guid: a9cd5efed2712244aa6a7590f5e70099
+  - enabled: 0
     path: Assets/Scenes/VUforia.unity
     guid: 138f530e609da574fbe6c252d7482548
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/AR_Scene.unity
     guid: d54939488f85f53488025355841dd759
   m_configObjects:

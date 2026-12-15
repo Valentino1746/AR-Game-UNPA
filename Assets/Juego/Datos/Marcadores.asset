@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848409ee8ba454f42a5ddff137688a27, type: 3}
+  m_Name: Marcadores
+  m_EditorClassIdentifier: Unity.XR.ARSubsystems::UnityEngine.XR.ARSubsystems.XRReferenceImageLibrary
+  m_GuidLow: 4894450282623868486
+  m_GuidHigh: 6852675063721049003
+  m_DataStore:
+    m_Storage: []
+  m_Images:
+  - m_SerializedGuid:
+      m_GuidLow: 5464615130407132333
+      m_GuidHigh: 6417281730422415536
+    m_SerializedTextureGuid:
+      m_GuidLow: 13205908587688475741
+      m_GuidHigh: 9580446830515807243
+    m_Size: {x: 0.09, y: 0.09}
+    m_SpecifySize: 1
+    m_Name: Heroe
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5327700290366842290
+      m_GuidHigh: 5449765133954013855
+    m_SerializedTextureGuid:
+      m_GuidLow: 15637782258205261885
+      m_GuidHigh: 14134715986503161499
+    m_Size: {x: 0.09, y: 0.09}
+    m_SpecifySize: 1
+    m_Name: Persona
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5588210269082879921
+      m_GuidHigh: 8118372579717118342
+    m_SerializedTextureGuid:
+      m_GuidLow: 1982754399395922206
+      m_GuidHigh: 9479253931969191435
+    m_Size: {x: 0.09, y: 0.09}
+    m_SpecifySize: 1
+    m_Name: Persona2
+    m_Texture: {fileID: 0}
